@@ -37,3 +37,12 @@ with torch.inference_mode():
 ![Marmaris-2 Sentinel-2 composite, reference burned area and ChebyKANGAN prediction shown side by side](marmaris-2.png)
 
 Marmaris-2, Türkiye. The left panel combines shortwave infrared, near-infrared and red channels. Teal marks burned pixels in the reference (centre) and prediction (right). The prediction comes from seed 3, the run with the median mean F1 across the three Turkish test scenes. Pixel-level F1 on this scene was 92.98%.
+
+
+## California test patch comparison
+
+![CaBuAr satellite composite, reference mask and predictions from four models](cabuar-comparison.png)
+
+CaBuAr patch `dfe332c3-56d3-481b-be9d-768d73e795e3_8`, held-out fold 3, seed 1 for all models. Teal denotes burned pixels. Pixel F1 was 94.53% for ChebyKANGAN, 25.61% for SegFormer-B3, 4.75% for U-Net R18 and 28.97% for 12-band Prithvi-EO-2.0.
+
+This example was selected to illustrate a favorable case. Across the five test folds, 164 patches had at least 1% reference burn cover and a ChebyKANGAN F1 of at least 80% at seed 1. Of these, the illustrated patch had the largest F1 lead over the strongest of the three comparators on that patch. The scores describe this patch only.
