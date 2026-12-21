@@ -30,3 +30,10 @@ with torch.inference_mode():
     logits, _ = model(image)
     burn_probability = logits.sigmoid()  # shape: (1, 1, 128, 128)
 ```
+
+
+## Example from a held-out fire scene
+
+![Marmaris-2 Sentinel-2 composite, reference burned area and ChebyKANGAN prediction shown side by side](marmaris-2.png)
+
+Marmaris-2, Türkiye. The left panel combines shortwave infrared, near-infrared and red channels. Teal marks burned pixels in the reference (centre) and prediction (right). The prediction comes from seed 3, the run with the median mean F1 across the three Turkish test scenes. Pixel-level F1 on this scene was 92.98%.
