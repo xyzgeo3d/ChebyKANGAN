@@ -1,0 +1,32 @@
+# ChebyKANGAN
+
+ChebyKANGAN maps burned areas from a single post-fire, 12-band Sentinel-2 image. A learnable fourth-degree Chebyshev transform combines spectral information across bands before a U-Net predicts a burn probability for each pixel.
+
+During training, four auxiliary heads learn to locate the fire perimeter at different decoder resolutions. A conditional PatchGAN critic scores image–mask pairs using either the reference mask or the model prediction. At inference, the generator alone produces the probability map.
+
+```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Times New Roman, serif","primaryColor":"#ffffff","primaryTextColor":"#111111","primaryBorderColor":"#555555","lineColor":"#555555"}}}%%
+flowchart TD
+    I[12-band Sentinel-2 image] --> S[Chebyshev spectral transform]
+    S --> U[U-Net encoder and decoder]
+    U --> M[Burn probability map]
+    U -.-> B[Four boundary heads for training]
+    I -.-> D[PatchGAN critic for training]
+    M -.-> D
+    R[Reference mask] -.-> D
+```
+
+## Example forward pass
+
+The PyTorch implementation is in [chebykangan.py](chebykangan.py). Input bands must be percentile-scaled to the range 0–1, with image height and width divisible by 16. This example checks the output shape with random input and initial weights. Trained weights are not included.
+
+```python
+import torch
+from chebykangan import ChebyKANGAN
+
+model = ChebyKANGAN().eval()
+image = torch.rand(1, 12, 128, 128)
+with torch.inference_mode():
+    logits, _ = model(image)
+    burn_probability = logits.sigmoid()  # shape: (1, 1, 128, 128)
+```
